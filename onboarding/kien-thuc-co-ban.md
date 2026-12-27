@@ -338,7 +338,7 @@ Quy tắc viết code chi tiết nằm ở `CODING_CONVENTIONS.md` trong repo `F
 Không có tuần học riêng. Cách làm mỗi màn hình:
 
 1. **Chép màn hình mẫu** do leader dựng sẵn, đổi tên file và nội dung.
-2. **Dựng phần tĩnh** trước, với dữ liệu giả đúng khuôn API contract.
+2. **Dựng phần tĩnh** trước, với dữ liệu giả đúng khuôn [API contract](../api-contract/quy-uoc-chung.md).
 3. **Thêm thao tác**: nhập form, lọc, bấm nút, đang tải, lỗi, trống.
 4. **Ghép API thật**: chỉ sửa `services.js`.
 5. Gặp chỗ chưa hiểu thì học đúng chỗ đó, rồi làm tiếp.

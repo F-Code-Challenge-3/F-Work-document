@@ -89,3 +89,23 @@ Tác vụ `PROCESSING` quá lâu do server khởi động lại sẽ được đ
 ## 5. Báo cáo vi phạm (Report)
 
 `PENDING` → `DISMISSED` (Admin bỏ qua) hoặc `PENDING` → `ACTION_TAKEN` (Admin ẩn tin hoặc khóa tài khoản).
+
+## 6. Lịch phỏng vấn (Interview)
+
+```mermaid
+stateDiagram-v2
+  [*] --> PENDING: Recruiter hẹn lịch
+  PENDING --> CONFIRMED: Ứng viên xác nhận
+  PENDING --> RESCHEDULE_REQUESTED: Ứng viên xin đổi, có lý do
+  CONFIRMED --> RESCHEDULE_REQUESTED: Ứng viên xin đổi, có lý do
+  CONFIRMED --> PENDING: Recruiter đổi lịch
+  RESCHEDULE_REQUESTED --> PENDING: Recruiter đổi lịch
+  PENDING --> CANCELLED: Hồ sơ rời INTERVIEW
+  CONFIRMED --> CANCELLED: Hồ sơ rời INTERVIEW
+  RESCHEDULE_REQUESTED --> CANCELLED: Hồ sơ rời INTERVIEW
+  CANCELLED --> [*]
+```
+
+- Recruiter đổi lịch lúc đang `PENDING` thì vẫn là `PENDING`, ứng viên nhận thông báo mới.
+- Hồ sơ rời bước `INTERVIEW` (rút, bị từ chối, có đề nghị) thì lịch chưa diễn ra chuyển sang `CANCELLED`.
+- Mỗi hồ sơ chỉ có một lịch chưa diễn ra. Vòng tiếp theo chỉ hẹn được khi vòng trước đã tới giờ.
