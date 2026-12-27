@@ -41,6 +41,8 @@ Sửa file  →  git add  →  git commit  →  git push  →  Pull Request  →
 
 **Không commit thẳng vào `main` hoặc `dev`.**
 
+Riêng repo `F-Work-document` chỉ có `main`: tạo branch từ `main` và mở PR vào `main`. Các lệnh có `dev` bên dưới thì thay bằng `main`.
+
 ### 1.3. Cài đặt lần đầu
 
 1. Cài [Git](https://git-scm.com) và [VS Code](https://code.visualstudio.com), tạo tài khoản GitHub, chấp nhận lời mời vào repo.

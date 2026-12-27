@@ -1,50 +1,51 @@
 # F-Work Document
 
-Nguồn sự thật chung của nhóm. F-Work phát triển theo **Document Driven Development**: tài liệu được duyệt trước, code làm theo sau.
+The team's single source of truth. F-Work follows **Document Driven Development**: documents are approved first, code follows. The documents themselves are written in Vietnamese.
 
-## Đọc theo thứ tự nào
+## Reading order
 
-| Bước | Tài liệu | Ai cần đọc |
+| Step | Document | Audience |
 |---|---|---|
-| 1 | [Tổng quan và phạm vi](overview/overview.md) | Tất cả |
-| 2 | [Kiến thức cơ bản trước khi code](onboarding/kien-thuc-co-ban.md) | Tất cả, nhất là FE |
-| 3 | [Danh mục Use Case](use-case/usecase-catalog.md) | Tất cả |
-| 4 | [Business Rules](business/business-rules.md) | Tất cả |
-| 5 | [State machine](business/state-machine.md) | Tất cả |
-| 6 | [System Test](system-test/README.md) | Người làm và người kiểm tra chức năng |
+| 1 | [Overview and scope](overview/overview.md) | Everyone |
+| 2 | [Basics before coding](onboarding/kien-thuc-co-ban.md) | Everyone, especially FE |
+| 3 | [Use case catalog](use-case/usecase-catalog.md) | Everyone |
+| 4 | [Business rules](business/business-rules.md) | Everyone |
+| 5 | [State machines](business/state-machine.md) | Everyone |
+| 6 | [System tests](system-test/README.md) | Whoever builds or checks a feature |
 
-## Cấu trúc thư mục
+## Folder structure
 
 ```text
 F-Work-document/
-├── overview/       Bài toán, vai trò, phạm vi, kế hoạch
-├── onboarding/     Kiến thức cần biết trước khi code
-├── business/       Business Rules (BR) và state machine
-├── use-case/       Danh mục UC, mỗi UC một file, chia theo flow
-├── system-test/    System Test (ST), mỗi flow một file
-├── api-contract/   Hợp đồng API giữa FE và BE (chưa viết)
-├── database/       ERD và từ điển dữ liệu (chưa viết)
-├── screen/         Danh sách màn hình, link thiết kế (chưa viết)
-└── report/         Bài phân tích và slide thuyết trình (chưa viết)
+├── overview/       Problem, roles, scope, plan
+├── onboarding/     What to know before coding
+├── business/       Business rules (BR) and state machines
+├── use-case/       UC catalog, one file per UC, grouped by flow
+├── system-test/    System tests (ST), one file per flow
+├── api-contract/   API contract between FE and BE (login and job list drafted)
+├── database/       ERD and data dictionary (not written yet)
+├── screen/         Screen list and design links (not written yet)
+├── brand/          Logo in SVG and PNG
+└── report/         Analysis report and slides (not written yet)
 ```
 
-## Quy ước mã
+## ID conventions
 
-| Mã | Nghĩa | Ví dụ |
+| ID | Meaning | Example |
 |---|---|---|
-| `BR-xxx` | Business Rule: luật hệ thống luôn phải tuân theo | `BR-007` |
-| `UC-xx` | Use Case: người dùng làm một việc cụ thể | `UC-11` |
-| `ST-xx-yy` | System Test: ca kiểm thử thứ `yy` của `UC-xx` | `ST-11-02` |
-| `AC-x` | Acceptance Criteria: điều kiện nghiệm thu trong một UC | `UC-11/AC-2` |
+| `BR-xxx` | Business Rule: a rule the system must always follow | `BR-007` |
+| `UC-xx` | Use Case: one specific thing a user does | `UC-11` |
+| `ST-xx-yy` | System Test: test case `yy` of `UC-xx` | `ST-11-02` |
+| `AC-x` | Acceptance Criterion within a UC | `UC-11/AC-2` |
 
-Mã đã dùng thì **không đổi nghĩa và không đánh số lại**. Bỏ một rule thì ghi "Đã bỏ", rule mới lấy số tiếp theo.
+Once an ID is in use, **never change its meaning or renumber it**. Mark a dropped rule as "Đã bỏ" (dropped); a new rule takes the next number.
 
-## Quy trình làm một chức năng
+## Feature workflow
 
-1. Đọc UC, các BR được dẫn trong UC và các ST tương ứng.
-2. FE và BE thống nhất API trong `api-contract/`.
-3. Tạo issue trên GitHub, ghi mã UC vào tiêu đề.
-4. Code, tự chạy các ST của UC đó.
-5. Mở PR, ghi mã UC và kết quả ST.
+1. Read the UC, the BRs it references, and its STs.
+2. FE and BE agree on the API in `api-contract/`.
+3. Create a GitHub issue with the UC ID in the title.
+4. Write the code and run the STs of that UC yourself.
+5. Open a PR with the UC ID and the ST results.
 
-Thấy tài liệu sai hoặc thiếu: **sửa tài liệu trước**, được duyệt rồi mới sửa code. Không âm thầm code khác tài liệu.
+If a document is wrong or incomplete, **fix the document first** and get it approved before changing the code. Never let the code silently differ from the documents.
