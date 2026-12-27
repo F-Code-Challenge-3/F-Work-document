@@ -157,7 +157,7 @@ Ghi `Closes #12` trong mô tả PR để GitHub liên kết issue. GitHub chỉ 
 - Tải branch về chạy thử nếu là chức năng quan trọng.
 - Kiểm tra: đúng UC và BR chưa, có lộ mật khẩu hay key không, có sửa file không liên quan không.
 - Góp ý vào code, không vào người. Nói rõ chỗ nào **bắt buộc sửa**, chỗ nào chỉ là gợi ý.
-- Mỗi PR cần ít nhất một người duyệt, trừ repo `F-Work-be`: người tạo được tự merge. PR nên dưới khoảng 300 dòng để dễ xem.
+- Repo `F-Work-fe` và `F-Work-be`: người tạo PR được tự merge, nhưng nên nhờ review khi chưa chắc. Repo `F-Work-document` cần ít nhất một người duyệt. PR nên dưới khoảng 300 dòng để dễ xem.
 - Review trong ngày, đừng để bạn mình phải chờ.
 
 ### 1.8. Cập nhật branch khi `dev` đã thay đổi
@@ -214,7 +214,7 @@ Không chắc đoạn code của người khác dùng để làm gì thì **hỏ
 1. Không dùng `git push --force` hoặc `git reset --hard` khi chưa hỏi leader. Hai lệnh này có thể làm mất code.
 2. Không commit file `.env`, mật khẩu, API key, CV hay giấy tờ của người thật.
 3. Không commit `node_modules/`, `dist/`, `bin/`, `obj/`.
-4. Không tự merge PR khi chưa có người duyệt (trừ repo `F-Work-be`).
+4. Không merge PR khi chưa tự chạy thử và kiểm tra theo mẫu PR.
 
 **Lỡ push API key hoặc mật khẩu:** báo leader ngay để **hủy key và tạo key mới**. Xóa file rồi commit lại không đủ, vì key vẫn nằm trong lịch sử.
 
