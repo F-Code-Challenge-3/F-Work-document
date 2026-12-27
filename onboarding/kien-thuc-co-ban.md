@@ -99,7 +99,7 @@ git push                                # các lần sau
 
 1. Mở repo trên GitHub, bấm **Compare & pull request**.
 2. Kiểm tra: **base** là `dev`, **compare** là branch của bạn. Sai base là lỗi hay gặp nhất.
-3. Điền theo mẫu có sẵn, thêm ảnh chụp màn hình nếu là giao diện.
+3. Điền theo mẫu có sẵn **bằng tiếng Anh** (cả tiêu đề và mô tả), thêm ảnh chụp màn hình nếu là giao diện.
 4. Chọn người review, bấm **Create pull request**.
 
 **Bước 6: Sửa theo góp ý.** Sửa tiếp trên branch đó, commit, `git push`. PR tự cập nhật, không tạo PR mới.
