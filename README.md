@@ -12,6 +12,8 @@ The team's single source of truth. F-Work follows **Document Driven Development*
 | 4 | [Business rules](business/business-rules.md) | Everyone |
 | 5 | [State machines](business/state-machine.md) | Everyone |
 | 6 | [System tests](system-test/README.md) | Whoever builds or checks a feature |
+| 7 | [API conventions](api-contract/quy-uoc-chung.md) | FE and BE, before the first API call |
+| 8 | [ERD and data dictionary](database/erd.md) | BE |
 
 ## Folder structure
 
@@ -22,8 +24,8 @@ F-Work-document/
 ├── business/       Business rules (BR) and state machines
 ├── use-case/       UC catalog, one file per UC, grouped by flow
 ├── system-test/    System tests (ST), one file per flow
-├── api-contract/   API contract between FE and BE (login and job list drafted)
-├── database/       ERD and data dictionary (not written yet)
+├── api-contract/   API contract between FE and BE (P1), one file per flow
+├── database/       ERD and data dictionary (P1)
 ├── screen/         Screen list and design links (not written yet)
 ├── brand/          Logo in SVG and PNG
 └── report/         Analysis report and slides (not written yet)
