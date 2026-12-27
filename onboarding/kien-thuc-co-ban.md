@@ -41,6 +41,8 @@ Sửa file  →  git add  →  git commit  →  git push  →  Pull Request  →
 
 **Không commit thẳng vào `main` hoặc `dev`.**
 
+Riêng repo `F-Work-document` chỉ có `main`: tạo branch từ `main` và mở PR vào `main`. Các lệnh có `dev` bên dưới thì thay bằng `main`.
+
 ### 1.3. Cài đặt lần đầu
 
 1. Cài [Git](https://git-scm.com) và [VS Code](https://code.visualstudio.com), tạo tài khoản GitHub, chấp nhận lời mời vào repo.
@@ -97,7 +99,7 @@ git push                                # các lần sau
 
 1. Mở repo trên GitHub, bấm **Compare & pull request**.
 2. Kiểm tra: **base** là `dev`, **compare** là branch của bạn. Sai base là lỗi hay gặp nhất.
-3. Điền theo mẫu có sẵn, thêm ảnh chụp màn hình nếu là giao diện.
+3. Điền theo mẫu có sẵn **bằng tiếng Anh** (cả tiêu đề và mô tả), thêm ảnh chụp màn hình nếu là giao diện.
 4. Chọn người review, bấm **Create pull request**.
 
 **Bước 6: Sửa theo góp ý.** Sửa tiếp trên branch đó, commit, `git push`. PR tự cập nhật, không tạo PR mới.
@@ -155,7 +157,7 @@ Ghi `Closes #12` trong mô tả PR để GitHub liên kết issue. GitHub chỉ 
 - Tải branch về chạy thử nếu là chức năng quan trọng.
 - Kiểm tra: đúng UC và BR chưa, có lộ mật khẩu hay key không, có sửa file không liên quan không.
 - Góp ý vào code, không vào người. Nói rõ chỗ nào **bắt buộc sửa**, chỗ nào chỉ là gợi ý.
-- Mỗi PR cần ít nhất một người duyệt. PR nên dưới khoảng 300 dòng để dễ xem.
+- Người tạo PR được tự merge, nhưng nên nhờ review khi chưa chắc. Sửa BR hoặc UC thì báo cả nhóm trước khi merge. PR nên dưới khoảng 300 dòng để dễ xem.
 - Review trong ngày, đừng để bạn mình phải chờ.
 
 ### 1.8. Cập nhật branch khi `dev` đã thay đổi
@@ -212,7 +214,7 @@ Không chắc đoạn code của người khác dùng để làm gì thì **hỏ
 1. Không dùng `git push --force` hoặc `git reset --hard` khi chưa hỏi leader. Hai lệnh này có thể làm mất code.
 2. Không commit file `.env`, mật khẩu, API key, CV hay giấy tờ của người thật.
 3. Không commit `node_modules/`, `dist/`, `bin/`, `obj/`.
-4. Không tự merge PR khi chưa có người duyệt.
+4. Không merge PR khi chưa tự chạy thử và kiểm tra theo mẫu PR.
 
 **Lỡ push API key hoặc mật khẩu:** báo leader ngay để **hủy key và tạo key mới**. Xóa file rồi commit lại không đủ, vì key vẫn nằm trong lịch sử.
 
