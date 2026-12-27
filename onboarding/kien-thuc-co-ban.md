@@ -157,7 +157,7 @@ Ghi `Closes #12` trong mô tả PR để GitHub liên kết issue. GitHub chỉ 
 - Tải branch về chạy thử nếu là chức năng quan trọng.
 - Kiểm tra: đúng UC và BR chưa, có lộ mật khẩu hay key không, có sửa file không liên quan không.
 - Góp ý vào code, không vào người. Nói rõ chỗ nào **bắt buộc sửa**, chỗ nào chỉ là gợi ý.
-- Repo `F-Work-fe` và `F-Work-be`: người tạo PR được tự merge, nhưng nên nhờ review khi chưa chắc. Repo `F-Work-document` cần ít nhất một người duyệt. PR nên dưới khoảng 300 dòng để dễ xem.
+- Người tạo PR được tự merge, nhưng nên nhờ review khi chưa chắc. Sửa BR hoặc UC thì báo cả nhóm trước khi merge. PR nên dưới khoảng 300 dòng để dễ xem.
 - Review trong ngày, đừng để bạn mình phải chờ.
 
 ### 1.8. Cập nhật branch khi `dev` đã thay đổi
