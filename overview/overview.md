@@ -88,6 +88,6 @@ Mã giai đoạn của từng UC nằm trong [danh mục Use Case](../use-case/u
 
 - [ ] Nhà cung cấp LLM, ai giữ API key, giới hạn chi phí.
 - [ ] Nơi deploy FE, BE, PostgreSQL và nơi lưu file CV.
-- [ ] Các BR có nhãn **[Đề xuất]**.
+- [x] Các BR có nhãn **[Đề xuất]**: leader duyệt ngày 28/12/2026.
 - [ ] Phân công UC cho từng người FE.
 - [ ] Người làm bài phân tích và slide.

@@ -3,7 +3,7 @@
 Nhãn nguồn của mỗi rule:
 
 - **[Đề]**: đề bài yêu cầu, không được bỏ.
-- **[Đề xuất]**: đề không nói rõ, nhóm tự chọn. Leader duyệt trước khi code.
+- **[Đề xuất]**: đề không nói rõ, nhóm tự chọn. Leader đã duyệt BR-001 đến BR-050 ngày 28/12/2026. Rule thêm hoặc sửa sau ngày này phải được leader duyệt trước khi code.
 
 ## 1. Tài khoản và phân quyền
 
