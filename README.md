@@ -28,8 +28,16 @@ F-Work-document/
 ├── database/       ERD and data dictionary (P1)
 ├── screen/         Screen list and design links (not written yet)
 ├── brand/          Logo in SVG and PNG
+├── user-guide/     User guide, the only source for the RAG chatbot (UC-25)
 └── report/         Analysis report and slides (not written yet)
 ```
+
+## User guide for the chatbot
+
+- Every `.md` file directly in `user-guide/` is loaded into the chatbot. Do not put notes or a README there.
+- Load a file in `user-guide/p2/` only when its feature is live, or the chatbot will explain features that do not exist.
+- One `##` heading is one chunk and must make sense on its own. The `#` heading is the source name shown to users.
+- When a UC or BR changes, update the matching guide file and load it again.
 
 ## ID conventions
 
