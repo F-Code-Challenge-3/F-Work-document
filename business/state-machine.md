@@ -57,6 +57,8 @@ stateDiagram-v2
   CLOSED --> [*]
 ```
 
+Hai bước chuyển sang `PUBLISHED` chỉ làm được khi tài khoản chủ tin không bị khóa (BR-006).
+
 ## 3. Xác minh (eKYC và doanh nghiệp)
 
 Hai loại xác minh dùng chung một luồng.

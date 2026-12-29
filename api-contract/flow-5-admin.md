@@ -120,3 +120,4 @@ Số giấy tờ chỉ có ở chi tiết, không có ở danh sách, vì mỗi 
 | HTTP | `errorCode` | Khi nào |
 |---|---|---|
 | 422 | `JOB_DEADLINE_PASSED` | Duyệt hoặc khôi phục tin đã quá hạn nộp (UC-27/EXC-1). Admin từ chối kèm lý do để Recruiter đổi hạn |
+| 422 | `OWNER_ACCOUNT_LOCKED` | Duyệt hoặc khôi phục tin khi tài khoản chủ tin đang bị khóa (BR-006). Làm cùng UC-28 ở P2 |

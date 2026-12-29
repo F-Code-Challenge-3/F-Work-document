@@ -338,4 +338,10 @@ Việc thứ ba chưa có dữ liệu để chạy trước ngày thuyết trìn
 
 ## 6. Bảng thêm ở P2
 
-`Assessment` (UC-15), `AiConsent` (UC-20 đến UC-24), `KnowledgeChunk` (UC-25), `Report` (UC-29). Thiết kế khi bắt đầu P2 và bổ sung vào tài liệu này.
+`Assessment` (UC-15), `AiConsent` (UC-20 đến UC-24), `MockInterview` (UC-24, giữ các câu đã trả lời), `KnowledgeChunk` (UC-25), `Report` (UC-29). Thiết kế khi bắt đầu P2 và bổ sung vào tài liệu này.
+
+Bảng P1 cần bổ sung khi đó:
+
+- `AiTask`: biết tác vụ của tài khoản nào để đếm lượt (BR-042), và của CV, tin nào để hiện lại kết quả cũ và xóa theo CV (UC-20/ALT-1, BR-047).
+- `Job`: vector để tìm việc phù hợp (UC-23).
+- Chỗ lưu Cover Letter nháp (UC-22).

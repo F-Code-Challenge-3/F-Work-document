@@ -20,6 +20,12 @@
 - **Bước**: 1. Nộp hồ sơ. 2. Xóa CV khỏi kho cá nhân. 3. Recruiter mở hồ sơ.
 - **Mong đợi**: Recruiter vẫn xem được bản đã nộp.
 
+## ST-10-05 — Dọn bản CV sau 90 ngày
+- **Ưu tiên**: Vừa · **Kiểm tra**: BR-047
+- **Điều kiện**: một hồ sơ `REJECTED`, ứng viên đã xóa CV đó khỏi kho. Trong database test, lùi lần đổi trạng thái cuối về 91 ngày trước.
+- **Bước**: chạy tác vụ quét định kỳ, Recruiter mở lại hồ sơ.
+- **Mong đợi**: hồ sơ còn nhưng không còn CV và kết quả AI, file CV đã bị xóa khỏi nơi lưu trữ.
+
 ## ST-11-01 — Nộp hồ sơ thành công
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-11/AC-1
 - **Điều kiện**: `ungvien1`, tin B1.
@@ -65,10 +71,21 @@
 - **Bước**: `ungvien2` mở đường dẫn hồ sơ của `ungvien1`.
 - **Mong đợi**: nhận `404`.
 
+## ST-12-03 — Ứng viên không nhận dữ liệu nội bộ
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-12/AC-3, UC-16/AC-2
+- **Điều kiện**: Recruiter đã ghi chú nội bộ và nhận xét phỏng vấn cho hồ sơ.
+- **Bước**: ứng viên mở hồ sơ, xem response trong tab Network của trình duyệt.
+- **Mong đợi**: cả màn hình lẫn dữ liệu trả về không có ghi chú, nhận xét và kết quả AI.
+
 ## ST-13-01 — Rút hồ sơ
-- **Ưu tiên**: Cao · **Kiểm tra**: UC-13/AC-1, BR-025
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-13/AC-1, BR-024, BR-025
 - **Bước**: 1. Ứng viên rút hồ sơ. 2. Recruiter thử mời phỏng vấn.
 - **Mong đợi**: hồ sơ `WITHDRAWN`, thao tác của Recruiter bị từ chối.
+
+## ST-13-02 — Không rút được hồ sơ đã kết thúc hoặc đang có đề nghị
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-13/AC-2, BR-024, BR-025
+- **Bước**: gọi API rút với một hồ sơ `REJECTED` và một hồ sơ `OFFERED`.
+- **Mong đợi**: cả hai nhận `409`, trạng thái giữ nguyên. Hồ sơ `OFFERED` có nút "Từ chối đề nghị" thay cho nút rút.
 
 ## ST-14-01 — Từ chối phải có lý do
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-14/AC-2, BR-022
@@ -86,6 +103,17 @@
 - **Bước**: gọi API gửi đề nghị khi hồ sơ đang `SUBMITTED`.
 - **Mong đợi**: nhận `409`, trạng thái giữ nguyên.
 
+## ST-14-04 — Recruiter không thấy dữ liệu eKYC và điểm tổng AI
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-14/AC-3, UC-14/AC-4, BR-037, BR-044
+- **Điều kiện**: tin B1 có hồ sơ của `ungvien1` và `ungvien3`, nộp theo thứ tự đó.
+- **Bước**: `tuyendung2` mở danh sách và một hồ sơ, xem response trong tab Network.
+- **Mong đợi**: hồ sơ nộp trước đứng trước; không có điểm tổng AI; chỉ có nhãn "Đã xác thực", dữ liệu trả về không có số giấy tờ.
+
+## ST-14-05 — Ghi nhật ký khi xem dữ liệu nhạy cảm
+- **Ưu tiên**: Vừa · **Kiểm tra**: BR-046
+- **Bước**: 1. Recruiter mở CV của một hồ sơ. 2. Admin mở chi tiết một yêu cầu eKYC. 3. Xem bảng nhật ký và log của server.
+- **Mong đợi**: mỗi lần xem có một dòng ghi đúng người và thời điểm. Log không có nội dung CV, mật khẩu hay token.
+
 ## ST-15-01 — Quá hạn bài đánh giá không tự loại
 - **Ưu tiên**: Vừa · **Kiểm tra**: UC-15/AC-1, BR-027
 - **Bước**: để bài đánh giá quá hạn.
@@ -101,6 +129,12 @@
 - **Bước**: 1. Hẹn lịch. 2. Ứng viên xác nhận. 3. Recruiter đổi giờ.
 - **Mong đợi**: ứng viên có thông báo mới, lịch cần xác nhận lại.
 
+## ST-16-02 — Giờ phỏng vấn theo giờ Việt Nam
+- **Ưu tiên**: Vừa · **Kiểm tra**: UC-16/AC-3
+- **Điều kiện**: máy của ứng viên đặt múi giờ UTC.
+- **Bước**: Recruiter hẹn lúc 14:00, ứng viên mở hồ sơ.
+- **Mong đợi**: cả hai bên đều thấy 14:00.
+
 ## ST-17-01 — Nhận việc cần hai bên
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-17/AC-1, UC-17/AC-2, BR-023
 - **Bước**: 1. Recruiter gửi đề nghị. 2. Recruiter thử gọi API chấp nhận. 3. Ứng viên chấp nhận.
@@ -111,7 +145,19 @@
 - **Bước**: ứng viên từ chối đề nghị, Recruiter thử gửi đề nghị mới.
 - **Mong đợi**: hồ sơ `NO_AGREEMENT`, không gửi lại được.
 
+## ST-17-03 — Hai bên trả lời đề nghị cùng lúc
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-17/EXC-1, BR-021, BR-026
+- **Điều kiện**: hồ sơ đang `OFFERED`.
+- **Bước**: gửi gần như cùng lúc: ứng viên chấp nhận, Recruiter rút đề nghị.
+- **Mong đợi**: một request thành công, request kia nhận `409`. Lịch sử có đúng một bước kết thúc, khớp với trạng thái hồ sơ.
+
 ## ST-18-01 — Không mất thông báo khi offline
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-18/AC-1, BR-029
 - **Bước**: 1. Ứng viên đăng xuất. 2. Recruiter chuyển bước. 3. Ứng viên đăng nhập lại.
 - **Mong đợi**: có thông báo chưa đọc, bấm vào mở đúng hồ sơ.
+
+## ST-18-02 — Thông báo đúng người, không lộ dữ liệu
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-18/AC-2, UC-18/AC-3, BR-030
+- **Điều kiện**: `tuyendung2` và `haivaitro` cùng đang mở trang.
+- **Bước**: 1. `ungvien1` nộp vào tin B1. 2. Xem response danh sách thông báo của `tuyendung2`. 3. `haivaitro` gọi API đánh dấu đã đọc với ID của thông báo đó.
+- **Mong đợi**: chỉ `tuyendung2` nhận thông báo; nội dung không có dữ liệu CV hay eKYC; bước 3 nhận `404`.

@@ -33,16 +33,27 @@
 - **Bước**: 1. Đăng nhập. 2. Đăng xuất. 3. Bấm nút quay lại của trình duyệt và tải lại trang.
 - **Mong đợi**: bị chuyển tới trang đăng nhập.
 
+## ST-02-04 — Vào đúng trang theo vai trò
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-02/AC-1
+- **Bước**: đăng nhập lần lượt bằng `ungvien1` và `admin`.
+- **Mong đợi**: `ungvien1` vào trang ứng viên, `admin` vào trang quản trị.
+
 ## ST-03-01 — Lưu hồ sơ cá nhân
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-03/AC-1
 - **Bước**: 1. Sửa kỹ năng và kinh nghiệm. 2. Lưu. 3. Tải lại trang.
 - **Mong đợi**: dữ liệu mới vẫn còn.
 
+## ST-03-02 — Không sửa được hồ sơ người khác
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-03/AC-2, BR-003
+- **Điều kiện**: có token của `ungvien1`.
+- **Bước**: gọi API lưu hồ sơ, thêm trường `accountId` của `ungvien2` vào request.
+- **Mong đợi**: chỉ hồ sơ của `ungvien1` thay đổi, hồ sơ của `ungvien2` giữ nguyên.
+
 ## ST-04-01 — Gửi eKYC bằng dữ liệu mẫu
-- **Ưu tiên**: Cao · **Kiểm tra**: UC-04/AC-1
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-04/AC-1, UC-04/AC-3
 - **Điều kiện**: đăng nhập `ungvien2`.
 - **Bước**: 1. Mở eKYC. 2. Bấm "Dùng dữ liệu mẫu". 3. Gửi.
-- **Mong đợi**: trạng thái chờ duyệt, Admin thấy yêu cầu.
+- **Mong đợi**: form không có ô tải ảnh giấy tờ, trạng thái chờ duyệt, Admin thấy yêu cầu.
 
 ## ST-04-02 — Chặn số giấy tờ không phải dữ liệu mẫu
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-04/AC-2, BR-008
@@ -60,6 +71,12 @@
 - **Điều kiện**: đăng nhập `tuyendung3`.
 - **Bước**: 1. Tạo tin nháp. 2. Gửi duyệt.
 - **Mong đợi**: lưu nháp được, gửi duyệt bị từ chối kèm giải thích.
+
+## ST-05-03 — Mã số thuế đã được dùng
+- **Ưu tiên**: Vừa · **Kiểm tra**: UC-05/EXC-1, BR-011
+- **Điều kiện**: đăng nhập `ungvien1`.
+- **Bước**: gửi thông tin doanh nghiệp với mã số thuế của doanh nghiệp B.
+- **Mong đợi**: báo lỗi tại ô mã số thuế, tài khoản không có thêm vai trò `RECRUITER`.
 
 ## ST-06-01 — Chuyển vai trò không lẫn dữ liệu
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-06/AC-1, UC-06/AC-2, BR-004

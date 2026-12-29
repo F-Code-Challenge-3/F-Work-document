@@ -32,7 +32,8 @@ Kết quả LLM thay đổi giữa các lần chạy. Các ca dưới đây ki�
 
 ## ST-19-06 — Hai CV chỉ khác tên và giới tính ★
 - **Ưu tiên**: Vừa · **Kiểm tra**: BR-037
-- **Bước**: phân tích hai CV giống nhau, chỉ khác tên và giới tính, trên cùng một tin.
+- **Điều kiện**: hai CV giống nhau, chỉ khác tên và giới tính.
+- **Bước**: `ungvien1` và `ungvien3` mỗi người nộp một CV vào tin A1, đồng ý dùng AI.
 - **Mong đợi**: kết quả đối chiếu từng yêu cầu như nhau. Nếu khác, ghi lại để đưa vào phần rủi ro của báo cáo.
 
 ## ST-19-07 — Server khởi động lại giữa chừng
@@ -56,26 +57,49 @@ Kết quả LLM thay đổi giữa các lần chạy. Các ca dưới đây ki�
 - **Bước**: yêu cầu lần thứ 3.
 - **Mong đợi**: bị từ chối, báo thời điểm dùng lại được.
 
+## ST-20-03 — Điểm CV chỉ ứng viên thấy
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-20/AC-2, BR-040
+- **Điều kiện**: `ungvien1` đã chấm CV và nộp CV đó vào tin B1.
+- **Bước**: `tuyendung2` mở hồ sơ, xem response trong tab Network.
+- **Mong đợi**: không có điểm hay góp ý CV của ứng viên.
+
+## ST-20-04 — Xóa CV thì xóa kết quả chấm
+- **Ưu tiên**: Vừa · **Kiểm tra**: BR-047
+- **Điều kiện**: như ST-20-03, AI đã phân tích xong hồ sơ.
+- **Bước**: `ungvien1` xóa CV khỏi kho, `tuyendung2` mở lại hồ sơ.
+- **Mong đợi**: kết quả chấm CV bị xóa; Recruiter vẫn xem được bản CV đã nộp và kết quả phân tích.
+
 ## ST-21-01 — Tự điền không ghi đè khi chưa lưu
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-21/AC-1, BR-039
 - **Bước**: 1. Bấm tự điền. 2. Rời trang mà không lưu.
 - **Mong đợi**: hồ sơ giữ nguyên dữ liệu cũ.
+
+## ST-21-02 — Không đoán thông tin CV không ghi ★
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-21/AC-2
+- **Điều kiện**: CV không ghi năm tốt nghiệp.
+- **Bước**: bấm tự điền.
+- **Mong đợi**: ô năm tốt nghiệp để trống.
 
 ## ST-22-01 — Cover letter không bịa kinh nghiệm ★
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-22/AC-1, BR-039
 - **Bước**: tạo cover letter cho tin A1 từ CV thường.
 - **Mong đợi**: không nói ứng viên có kinh nghiệm Docker.
 
+## ST-22-02 — Không tự nộp Cover Letter
+- **Ưu tiên**: Vừa · **Kiểm tra**: UC-22/AC-2
+- **Bước**: tạo và lưu bản nháp cho tin A1, mở danh sách hồ sơ đã nộp.
+- **Mong đợi**: không có hồ sơ mới cho tin A1.
+
 ## ST-23-01 — Gợi ý việc hợp lệ
-- **Ưu tiên**: Vừa · **Kiểm tra**: UC-23/AC-1
+- **Ưu tiên**: Vừa · **Kiểm tra**: UC-23/AC-1, UC-23/AC-2
 - **Điều kiện**: `haivaitro`, đã nộp tin B1.
 - **Bước**: mở trang việc phù hợp.
-- **Mong đợi**: không có tin A1 (của mình) và B1 (đã nộp), mỗi tin có lý do.
+- **Mong đợi**: có tin B2, lý do nêu kỹ năng React có trong hồ sơ. Không có A1 (của mình), B1 (đã nộp) và các tin chưa công khai.
 
 ## ST-24-01 — Phỏng vấn thử là riêng tư
-- **Ưu tiên**: Vừa · **Kiểm tra**: UC-24/AC-1
+- **Ưu tiên**: Vừa · **Kiểm tra**: UC-24/AC-1, UC-24/AC-2
 - **Bước**: ứng viên luyện xong, Recruiter mở hồ sơ của ứng viên đó.
-- **Mong đợi**: không có dấu vết của buổi luyện tập.
+- **Mong đợi**: màn hình luyện ghi rõ không ảnh hưởng hồ sơ ứng tuyển; phía Recruiter không có dấu vết của buổi luyện tập.
 
 ## ST-25-01 — Chatbot trả lời có nguồn ★
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-25/AC-1, BR-041
