@@ -2,7 +2,7 @@
 
 - **Story**: Là ứng viên, tôi muốn biết CV mạnh yếu chỗ nào để cải thiện.
 - **Actor**: Candidate · **Giai đoạn**: P2
-- **Rules**: BR-032, BR-034, BR-035, BR-036, BR-038, BR-040, BR-042
+- **Rules**: BR-032, BR-034, BR-035, BR-036, BR-037, BR-038, BR-040, BR-042, BR-047
 
 ## Điều kiện trước
 - Có CV đọc được chữ và đã đồng ý dùng AI.

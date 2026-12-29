@@ -2,7 +2,7 @@
 
 - **Story**: Là quản trị viên, tôi muốn kiểm tra tin trước khi hiện công khai.
 - **Actor**: Admin · **Giai đoạn**: P1
-- **Rules**: BR-012, BR-014, BR-017, BR-029
+- **Rules**: BR-006, BR-012, BR-014, BR-017, BR-029
 
 ## Điều kiện trước
 - Có tin `PENDING_REVIEW`.
@@ -19,6 +19,7 @@
 
 ## Luồng lỗi
 - **EXC-1** — Tin đã quá hạn nộp lúc duyệt: không duyệt được, yêu cầu Recruiter đổi hạn.
+- **EXC-2** — Tài khoản chủ tin đang bị khóa: không duyệt và không khôi phục được (BR-006).
 
 ## Tiêu chí nghiệm thu
 - **AC-1** — Khi duyệt xong, thì tin xuất hiện trong kết quả tìm kiếm.

@@ -3,7 +3,7 @@
 Nhãn nguồn của mỗi rule:
 
 - **[Đề]**: đề bài yêu cầu, không được bỏ.
-- **[Đề xuất]**: đề không nói rõ, nhóm tự chọn. Leader đã duyệt BR-001 đến BR-050 ngày 28/12/2026. Rule thêm hoặc sửa sau ngày này phải được leader duyệt trước khi code.
+- **[Đề xuất]**: đề không nói rõ, nhóm tự chọn. Leader đã duyệt BR-001 đến BR-050 ngày 28/12/2026, và các ý bổ sung ở BR-006, BR-034, BR-038, BR-042, BR-047 ngày 30/12/2026. Rule thêm hoặc sửa sau ngày này phải được leader duyệt trước khi code.
 
 ## 1. Tài khoản và phân quyền
 
@@ -32,6 +32,7 @@ Nhãn nguồn của mỗi rule:
 ### BR-006: Tài khoản bị khóa — [Đề xuất]
 - Không đăng nhập được. Phiên đang mở bị từ chối ở request kế tiếp.
 - Tin đang đăng của Recruiter bị khóa chuyển sang `HIDDEN`.
+- Khi Recruiter còn bị khóa, Admin không duyệt và không khôi phục được tin của họ.
 
 ## 2. Xác minh
 
@@ -147,6 +148,7 @@ Không có giá trị "không đạt". Mỗi mục `NOT_MENTIONED` kèm một c�
 - Trước lần đầu dùng AI và khi nộp hồ sơ: nói rõ dữ liệu nào được gửi, để làm gì, bên nào xử lý.
 - Lưu lựa chọn, thời điểm và phiên bản nội dung đồng ý.
 - **[Đề xuất]** Không đồng ý vẫn nộp hồ sơ được, Recruiter đọc CV thủ công. Hồ sơ hiện "Không dùng AI" và không bị coi là điểm trừ.
+- **[Đề xuất]** Chatbot là ngoại lệ, không lưu lựa chọn vì khách không có tài khoản. Khung chat hiện thông báo của UC-25 trước câu hỏi đầu tiên.
 
 ### BR-035: Gửi ít dữ liệu nhất cho LLM — [Đề xuất]
 Bỏ hoặc che họ tên, email, số điện thoại, địa chỉ, ngày sinh, giới tính và ảnh trước khi gửi. Không bao giờ gửi dữ liệu eKYC.
@@ -167,6 +169,7 @@ UC-21 (tự điền hồ sơ) là ngoại lệ: họ tên và thông tin liên h
 - API nhận yêu cầu, tạo tác vụ rồi trả `202` ngay. Người dùng thấy trạng thái đang chờ, đang xử lý, xong hoặc lỗi.
 - Lỗi tạm thời được thử lại tối đa 3 lần. Hết lượt thì báo lỗi và có nút thử lại.
 - AI lỗi không chặn việc nộp hồ sơ hay sàng lọc thủ công.
+- **[Đề xuất]** Chatbot và phỏng vấn thử trả lời ngay trong request, vì người dùng đang chờ từng câu. Quá thời gian chờ thì báo lỗi và cho gửi lại.
 
 ### BR-039: Nội dung AI viết là bản nháp — [Đề xuất]
 Cover letter và hồ sơ tự điền phải được người dùng xem, sửa và bấm lưu. AI không được thêm kinh nghiệm không có trong CV.
@@ -189,6 +192,11 @@ Cover letter và hồ sơ tự điền phải được người dùng xem, sửa
 ### BR-042: Giới hạn lượt dùng AI — [Đề xuất]
 Mỗi tài khoản tối đa 20 tác vụ AI mỗi ngày. Khách dùng chatbot tối đa 10 câu mỗi giờ theo IP. Con số nằm trong cấu hình.
 
+Cách tính lượt:
+- Một buổi phỏng vấn thử tính một lượt. Tác vụ lỗi không tính.
+- Phân tích hồ sơ (UC-19) do hệ thống tạo nên không tính vào lượt của ai.
+- Người đã đăng nhập dùng chatbot cũng tối đa 10 câu mỗi giờ, tính theo tài khoản, không trừ vào 20 tác vụ.
+
 ## 7. Bảo vệ dữ liệu cá nhân
 
 ### BR-043: File riêng tư — [Đề]
@@ -207,6 +215,7 @@ Ghi lại ai xem CV hoặc eKYC, lúc nào. Log không chứa nội dung CV, m�
 ### BR-047: Xóa dữ liệu — [Đề xuất]
 - Ứng viên xóa được CV trong kho cá nhân, kèm kết quả AI của CV đó.
 - Bản CV trong hồ sơ được giữ tới khi hồ sơ kết thúc, sau 90 ngày thì xóa.
+- Kết quả AI bị xóa cùng CV trong kho là kết quả phía ứng viên (UC-20). Kết quả phân tích của hồ sơ đã nộp (UC-19) được giữ và xóa cùng bản CV trong hồ sơ.
 
 ### BR-048: Chỉ dùng dữ liệu giả — [Đề xuất]
 Demo, kiểm thử và seed không dùng CV hay thông tin của người thật.

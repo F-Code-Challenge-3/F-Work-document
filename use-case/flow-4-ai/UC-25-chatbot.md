@@ -2,7 +2,7 @@
 
 - **Story**: Là người dùng, tôi muốn hỏi cách dùng F-Work và nhận câu trả lời đúng tài liệu.
 - **Actor**: Tất cả · **Giai đoạn**: P2
-- **Rules**: BR-034, BR-036, BR-041, BR-042
+- **Rules**: BR-034, BR-036, BR-038, BR-041, BR-042
 
 ## Điều kiện trước
 - Tài liệu hướng dẫn đã được chia đoạn, tạo vector và lưu vào database.

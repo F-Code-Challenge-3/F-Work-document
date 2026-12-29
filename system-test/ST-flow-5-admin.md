@@ -2,7 +2,7 @@
 
 ## ST-26-01 — Duyệt eKYC có hiệu lực ngay
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-26/AC-1
-- **Điều kiện**: `ungvien2` đang đăng nhập, eKYC chờ duyệt.
+- **Điều kiện**: `ungvien2` đang đăng nhập, đã tải một CV, eKYC chờ duyệt.
 - **Bước**: 1. Admin duyệt. 2. `ungvien2` nộp hồ sơ, không đăng nhập lại.
 - **Mong đợi**: nộp được.
 
@@ -21,6 +21,12 @@
 - **Bước**: duyệt một tin, tìm tin ở trang công khai.
 - **Mong đợi**: tin xuất hiện, Recruiter nhận thông báo.
 
+## ST-27-02 — Từ chối tin vi phạm
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-27/AC-2, BR-017
+- **Điều kiện**: `tuyendung2` gửi duyệt một tin yêu cầu ứng viên đóng tiền cọc.
+- **Bước**: 1. Admin từ chối không nhập lý do, rồi nhập lý do. 2. `tuyendung2` sửa và gửi lại.
+- **Mong đợi**: lần đầu không được; sau đó Recruiter thấy lý do, gửi lại được, tin về chờ duyệt.
+
 ## ST-28-01 — Khóa tài khoản đang đăng nhập
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-28/AC-1, BR-006
 - **Điều kiện**: `tuyendung2` đang đăng nhập và có tin B1.
@@ -31,6 +37,12 @@
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-28/AC-2, BR-045
 - **Bước**: dùng token Admin gọi API tải CV của `ungvien1`.
 - **Mong đợi**: bị từ chối.
+
+## ST-28-03 — Không đăng tin của tài khoản bị khóa
+- **Ưu tiên**: Cao · **Kiểm tra**: UC-27/EXC-2, BR-006
+- **Điều kiện**: Admin đã khóa `tuyendung2`.
+- **Bước**: Admin duyệt tin B4 và khôi phục tin B5.
+- **Mong đợi**: cả hai bị từ chối, hai tin không hiện công khai.
 
 ## ST-29-01 — Báo cáo và xử lý
 - **Ưu tiên**: Cao · **Kiểm tra**: UC-29/AC-1, UC-29/AC-2, BR-049, BR-050

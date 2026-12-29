@@ -6,7 +6,7 @@ The team's single source of truth. F-Work follows **Document Driven Development*
 
 | Step | Document | Audience |
 |---|---|---|
-| 1 | [Overview and scope](overview/overview.md) | Everyone |
+| 1 | [Overview and scope](overview/overview.md), based on the [assignment brief](overview/de-bai.md) | Everyone |
 | 2 | [Basics before coding](onboarding/kien-thuc-co-ban.md) | Everyone, especially FE |
 | 3 | [Use case catalog](use-case/usecase-catalog.md) | Everyone |
 | 4 | [Business rules](business/business-rules.md) | Everyone |
@@ -19,7 +19,7 @@ The team's single source of truth. F-Work follows **Document Driven Development*
 
 ```text
 F-Work-document/
-├── overview/       Problem, roles, scope, plan
+├── overview/       Assignment brief, problem, roles, scope, plan
 ├── onboarding/     What to know before coding
 ├── business/       Business rules (BR) and state machines
 ├── use-case/       UC catalog, one file per UC, grouped by flow

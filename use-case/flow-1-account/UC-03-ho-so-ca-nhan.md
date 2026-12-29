@@ -20,4 +20,4 @@
 
 ## Tiêu chí nghiệm thu
 - **AC-1** — Khi lưu xong và tải lại trang, thì dữ liệu mới vẫn còn.
-- **AC-2** — Khi người khác gọi API sửa hồ sơ này, thì bị từ chối.
+- **AC-2** — Khi request sửa hồ sơ gửi kèm ID của người khác, thì chỉ hồ sơ của chính người gọi thay đổi.

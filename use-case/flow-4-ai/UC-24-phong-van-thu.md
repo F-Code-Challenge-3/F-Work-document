@@ -2,7 +2,7 @@
 
 - **Story**: Là ứng viên, tôi muốn luyện trả lời để tự tin hơn.
 - **Actor**: Candidate · **Giai đoạn**: P2
-- **Rules**: BR-034, BR-035, BR-036, BR-037, BR-042
+- **Rules**: BR-034, BR-035, BR-036, BR-037, BR-038, BR-042
 
 ## Điều kiện trước
 - Đã đồng ý dùng AI và chọn một tin hoặc một vị trí.
